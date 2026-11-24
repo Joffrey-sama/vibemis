@@ -75,6 +75,14 @@ Section "Device"
 EndSection
 EOF
 
+  cat <<'EOF' > /etc/X11/xorg.conf.d/99-ignore-gamepad.conf
+Section "InputClass"
+    Identifier "Ignore Xbox Gamepads in Xorg"
+    MatchProduct "Xbox"
+    Option "Ignore" "on"
+EndSection
+EOF
+
   cat <<'EOF' > /root/.config/openbox/rc.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_config xmlns="http://openbox.org/3.4/rc">
@@ -142,7 +150,7 @@ main() {
   rm -f /tmp/.X0-lock /tmp/.X11-unix/X0
   chvt 7 || true
 
-  exec xinit /tmp/xinitrc.sh "$@" -- :0 vt7 -nolisten tcp -noreset -keeptty
+  exec xinit /tmp/xinitrc.sh "$@" -- :0 vt7 -nolisten tcp -noreset -keeptty -nocursor
 }
 
 main "$@"
